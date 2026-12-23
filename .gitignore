@@ -8,3 +8,7 @@ images/donkey.jpg
 images/evenhigher.jpg
 images/levander.jpg
 images/olympus.jpg
+
+# local only: invitation builder + PDFs (contain the IBAN) and the unused RSVP page
+invitation/
+rsvp/

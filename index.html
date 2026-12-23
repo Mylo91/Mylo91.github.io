@@ -469,14 +469,14 @@ en: {
   "practical.move2":"Bus and metro tickets may be separate, so check the official sites for current tickets and fares.",
   "practical.taxiT":"Taxis & the wedding night",
   "practical.taxi1":"FREENOW and Uber both work in Thessaloniki and book regular licensed taxis.",
-  "practical.taxi2":"On the wedding day we suggest taking a taxi (around €20–25 from the centre) so you can enjoy the party without any limits. For the ride home, book in advance or ask the venue staff to call one, because taxis near the airport late at night can take a while.",
+  "practical.taxi2":"On the wedding day we suggest taking a taxi (around €20–25 from the centre) so you can enjoy the party without any limits.",
   "practical.arriveT":"Arriving",
-  "practical.arrive1":"Thessaloniki Airport (SKG) is about 15 km from the centre and very close to the venue. A taxi into town takes around 25 minutes, and there is also an airport bus.",
+  "practical.arrive1":"Thessaloniki Airport (SKG) is about 15 km from the centre and very close to the venue. A taxi into town takes around 15–25 minutes, and there is also an airport bus.",
   "practical.weatherT":"Weather",
   "practical.weather1":"Mid-May is lovely: around 24°C during the day and about 15°C in the evening.",
   "practical.dressT":"Dress code",
   "practical.dress1":"Dressy casual / cocktail. Wear comfortable shoes for dancing and bring a light layer for the evening.",
-  "enjoy.title":"Enjoy Thessaloniki","enjoy.lead":"Our tips for your days in the city. Mostly about food, of course. Photos of us eating all of it are coming soon.",
+  "enjoy.title":"Enjoy Thessaloniki","enjoy.lead":"Our tips for your days in the city. Mostly about food, of course.",
   "rec.directions":"Directions","rec.onmap":"On map",
   "footer.gift":"Your presence is the greatest gift.","footer.questions":"Questions? Just message us."
 },
@@ -510,14 +510,14 @@ hu: {
   "practical.move2":"A busz- és metrójegyek külön lehetnek, az aktuális jegyeket és árakat a hivatalos oldalakon nézzétek meg.",
   "practical.taxiT":"Taxi és az esküvő éjszakája",
   "practical.taxi1":"Szalonikiben a FREENOW és az Uber is működik, mindkettővel hagyományos, engedélyes taxit hívhattok.",
-  "practical.taxi2":"Az esküvő napján javasoljuk a taxit (kb. 20–25 € a központból), így korlátok nélkül élvezhetitek a bulit. A hazautat foglaljátok le előre, vagy kérjétek meg a helyszín személyzetét, hogy hívjanak taxit, mert késő éjjel a reptér környékén sokáig tarthat.",
+  "practical.taxi2":"Az esküvő napján javasoljuk a taxit (kb. 20–25 € a központból), így korlátok nélkül élvezhetitek a bulit.",
   "practical.arriveT":"Érkezés",
-  "practical.arrive1":"A szaloniki reptér (SKG) kb. 15 km-re van a központtól, és nagyon közel a helyszínhez. Taxival kb. 25 perc a város, de reptéri busz is jár.",
+  "practical.arrive1":"A szaloniki reptér (SKG) kb. 15 km-re van a központtól, és nagyon közel a helyszínhez. Taxival kb. 15–25 perc a város, de reptéri busz is jár.",
   "practical.weatherT":"Időjárás",
   "practical.weather1":"Május közepén gyönyörű az idő: napközben kb. 24 °C, este kb. 15 °C.",
   "practical.dressT":"Dress code",
   "practical.dress1":"Dressy casual / koktél. Gyere kényelmes cipőben a tánchoz, és hozz magaddal egy könnyű réteget estére.",
-  "enjoy.title":"Fedezd fel Szalonikit","enjoy.lead":"Tippjeink a városban töltött napokra. Persze főleg evésről szólnak. Hamarosan fotók is jönnek rólunk, ahogy mindent megkóstolunk.",
+  "enjoy.title":"Fedezd fel Szalonikit","enjoy.lead":"Tippjeink a városban töltött napokra. Persze főleg evésről szólnak.",
   "rec.directions":"Útvonal","rec.onmap":"Térképen",
   "footer.gift":"A jelenlétetek a legnagyobb ajándék.","footer.questions":"Kérdésetek van? Írjatok nekünk bátran."
 }
@@ -617,6 +617,8 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const dirUrl = p => `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`;
 
 function detectLang(){
+  const q = new URLSearchParams(location.search).get("lang");
+  if (SUPPORTED.includes(q)) return q;
   try { const s = localStorage.getItem("lang"); if (SUPPORTED.includes(s)) return s; } catch(e){}
   for (const l of (navigator.languages || [navigator.language || "en"])) {
     const c = String(l).slice(0,2).toLowerCase();
