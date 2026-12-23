@@ -57,6 +57,7 @@ h3{font-size:1.35rem}
 .rule{width:min(220px,55%);height:1.5px;background:var(--ink);border:0;margin:14px auto 20px}
 .date{font-family:var(--sans);font-weight:400;font-size:1.15rem;letter-spacing:.32em;text-transform:uppercase;padding-left:.32em}
 .welcome-msg{font-family:var(--serif);font-size:clamp(1.25rem,3.4vw,1.55rem);font-style:italic;max-width:620px;margin:28px auto 0;color:var(--ink)}
+.venue-wrap{text-align:center;clear:both}
 .venue{margin:28px auto 0;display:inline-flex;flex-direction:column;align-items:center;gap:2px}
 .venue strong{font-family:var(--serif);font-size:1.4rem;font-weight:500}
 .venue > span{color:var(--muted);font-size:.95rem}
@@ -298,13 +299,6 @@ footer .sig{font-family:var(--script);font-size:2.8rem;color:var(--accent);margi
     <div class="date" data-i18n="welcome.date"></div>
     <figure class="polaroid float left m-right" style="--r:-3deg;--top:150px;--top-wide:170px"><img src="images/moments/donkey.jpg" width="800" height="1000" loading="lazy" alt=""></figure>
     <p class="welcome-msg" data-i18n="welcome.msg"></p>
-    <div class="venue">
-      <strong>Kiwi Garden</strong>
-      <span data-i18n="welcome.address"></span>
-      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=40.533010,23.005335">
-        <svg class="icon"><use href="#i-nav"/></svg><span data-i18n="welcome.directions"></span>
-      </a>
-    </div>
     <p class="looking" data-i18n="welcome.looking"></p>
   </div>
 </div>
@@ -322,6 +316,15 @@ footer .sig{font-family:var(--script);font-size:2.8rem;color:var(--accent);margi
       <li><time>20:00</time><i class="dot"></i><span data-i18n="schedule.s3"></span></li>
       <li><time>20:30</time><i class="dot"></i><span data-i18n="schedule.s5"></span></li>
     </ol>
+    <div class="venue-wrap">
+      <div class="venue">
+        <strong>Kiwi Garden</strong>
+        <span data-i18n="welcome.address"></span>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=40.533010,23.005335">
+          <svg class="icon"><use href="#i-nav"/></svg><span data-i18n="welcome.directions"></span>
+        </a>
+      </div>
+    </div>
   </div>
 </section>
 
