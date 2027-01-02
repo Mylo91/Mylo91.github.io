@@ -516,7 +516,7 @@ const RECS = [
   t:{en:"Trigona Elenidis",hu:"Trigona Elenidis"},
   d:{en:"Crispy, syrupy filo triangles filled with amazing cream. A Thessaloniki classic.",
      hu:"Ropogós, szirupos réteslap-háromszögek isteni krémmel töltve. Igazi szaloniki klasszikus."},
-  places:[{name:"Trigona Elenidis",addr:"Dim. Gounari 13, 546 22",lat:40.62896,lng:22.94851}]},
+  places:[{name:"Trigona Elenidis",addr:"Dim. Gounari 13, 546 22",lat:40.62896,lng:22.94851,url:"https://maps.app.goo.gl/QxwgwXKfcRZrBdwX7"}]},
  {id:"soutzoukakia",cat:"food",icon:"bowl",
   t:{en:"Soutzoukakia",hu:"Soutzoukakia"},
   d:{en:"Try the most amazing soutzoukakia: spiced grilled meatballs.",
@@ -598,7 +598,8 @@ const SUPPORTED = ["en","hu"];
 let lang = "en", map, markers = {}, venueMarker, showingVenue = false;
 const pick = v => (v && typeof v === "object") ? (v[lang] || v.en) : v;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const dirUrl = p => `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`;
+// A place can have url:"<Google Maps share link>" to open its Maps page; otherwise directions go to lat,lng.
+const dirUrl = p => p.url || `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`;
 
 function detectLang(){
   const q = new URLSearchParams(location.search).get("lang");
